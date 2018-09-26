@@ -1,5 +1,4 @@
-# Puppet environment setup
-Here the guidelines to get your Puppet environment properly set.
+Here is the guidelines to get your Puppet environment properly set.
 
 ## Puppet Master
 Tested version:
