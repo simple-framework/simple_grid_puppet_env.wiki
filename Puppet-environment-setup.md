@@ -150,3 +150,10 @@ Info: Caching catalog for puppetclient.cern.ch
 Info: Applying configuration version '1537779510'
 ```
 
+## If you need to generate new certificates
+
+1. On the master: puppet cert clean <agent_certname>
+1. On the agent: mv /etc/puppetlabs/puppet/ssl/ /etc/puppetlabs/puppet/ssl_bak
+1. Never do this if you are trying to regenerate the cert for the agent on the master. Instead you would need to delete specific certs
+1. On the agent: puppet agent -t
+1. On the master: puppet cert sign <agent_certname>
