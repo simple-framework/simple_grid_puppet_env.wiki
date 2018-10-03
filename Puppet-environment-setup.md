@@ -1,17 +1,3 @@
-Steps to have the Puppet environment
-
-[Puppet Master machine:](## Puppet Master)
-  Puppet Master 2.8.1
-  Puppet 4.19.12
-  Ruby 2.3.7
-    GEM 2.7.7
-      cri  2.10.1
-
-An optional [Development environment](## Development environment)
-
-And for Workernode's and CREAM's [Puppet Client:](## Puppet Client)
-  Puppet 4.19.12
-
 ## Puppet Master
 
 ```bash
@@ -143,11 +129,13 @@ sudo vim /etc/puppetlabs/puppet/puppet.conf
 
 ```
 
+```vim
 [main]
 certname = puppetclient.cern.ch
 server = puppet-master.cern.ch
 environment = production
 runinterval = 1h
+````
 
 ```bash
 # Restart the service
