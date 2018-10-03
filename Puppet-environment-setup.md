@@ -61,18 +61,16 @@ ruby --version
 gem --version
 
 # If gem complains about the ruby version, you can get from:
+yum install wget -y
 wget https://github.com/feedforce/ruby-rpm/releases/download/2.3.7/ruby-2.3.7-1.el7.centos.x86_64.rpm
 rpm -ivh ruby-2.3.7-1.el7.centos.x86_64.rpm
-
-# Edit ˜/.bash_profile and change to:
-PATH=/opt/puppetlabs/puppet/bin:$PATH:$HOME/bin
 
 # Updating gems to the latest version
 gem install rubygems-update
 /opt/puppetlabs/puppet/bin/update_rubygems
 
 # Install cri
-gem install cri -v 2.10.1
+gem install cri
 
 # Now let install the r10k package.
 # This will allow to map git branches to Puppet environments
@@ -84,7 +82,7 @@ cd /etc/puppetlabs/r10k/
 Create a r10k.yaml file with this content and **DON'T FORGET TO CHANGE THE** *remote* part:
 
 ```bash
----
+
 :cachedir: '/var/cache/r10k'
 
 :sources:
